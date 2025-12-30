@@ -1,0 +1,24 @@
+.contenedor-centro {
+  min-height: 100%;
+  display: flex;
+  justify-content: center;   /* vertical */
+  align-items: center;       /* horizontal */
+}
+
+.cita-card {
+  width: 90%;
+  max-width: 400px;
+  background-color: #f2f2f2; /* gris claro */
+}
+
+.frase {
+  text-align: left;
+  color: #3f51b5;
+  font-size: 18px;
+}
+
+.autor {
+  text-align: right;
+  font-size: 14px;
+  color: black;
+}
