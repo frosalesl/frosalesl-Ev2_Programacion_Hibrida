@@ -1,6 +1,6 @@
 Estimado profesor Santiago.
 
-Junto con saludar, dejo a usted el trabajo completo. En esta oportunidad, adjunto fotografías del funcionamiento completo&final.
+Junto con saludar, dejo a usted el trabajo completo. En esta oportunidad, adjunto fotografías del funcionamiento completo-final.
 
 Se despide atentamente.
 
