@@ -39,6 +39,6 @@ Para probar la desactivación de la eliminación de las citas, se regresa a conf
 <img width="537" height="451" alt="image" src="https://github.com/user-attachments/assets/11d80823-d4d8-4a46-b3d3-a43e6ead54bb" />
 <br>
 De este modo, se regresa a la página de gestión de citas, donde se puede observar que la opción de eliminar las citas ha desaparecido en cada una de ellas.
-
+<br>
 <img width="370" height="601" alt="image" src="https://github.com/user-attachments/assets/21179f4a-7143-415b-b905-bf6e5429a1c4" />
 
