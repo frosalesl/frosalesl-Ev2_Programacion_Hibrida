@@ -1,35 +1,34 @@
 import { Injectable } from '@angular/core';
+import { DatabaseServicio } from './database.servicio';
 
 export interface Cita {
+  id?: number;
   frase: string;
   autor: string;
 }
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class CitaServicio {
+  private permitirBorrar: boolean = true;
 
-  private citas: Cita[] = [
-    { frase: 'Donde haya un árbol que plantar, plántalo tú. Donde haya un error que enmendar, enmiéndalo tú.', autor: 'Gabriela Mistral' },
-    { frase: 'Para que nada nos amarre, que no nos una nada.', autor: 'Pablo Neruda' },
-    { frase: 'Lo que más temo es el poder con impunidad.', autor: 'Isabel Allende' }
-  ];
+  constructor(private db: DatabaseServicio) {}
 
-  obtenerCitas(): Cita[] {
-    return this.citas;
+  async inicializar() {
+    await this.db.iniciarDB();
   }
 
-  obtenerCitaAleatoria(): Cita {
-    const indice = Math.floor(Math.random() * this.citas.length);
-    return this.citas[indice];
+  async obtenerCitas(): Promise<Cita[]> {
+    return await this.db.obtenerCitas();
   }
 
-  agregarCita(cita: Cita): void {
-    this.citas.push(cita);
+  async agregarCita(frase: string, autor: string) {
+    await this.db.agregarCita(frase, autor);
   }
 
-  eliminarCita(indice: number): void {
-    this.citas.splice(indice, 1);
+  async eliminarCita(id: number) {
+    await this.db.eliminarCita(id);
   }
+
+  async getPermitirBorrar() { return this.permitirBorrar; }
+  async setPermitirBorrar(valor: boolean) { this.permitirBorrar = valor; }
 }

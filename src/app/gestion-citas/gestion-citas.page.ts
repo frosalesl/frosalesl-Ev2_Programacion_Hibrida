@@ -2,50 +2,58 @@ import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-
-import { CitaServicio, Cita } from '../servicios/cita.servicio';
-import { CitaItemComponent } from '../componentes/cita-item/cita-item.component';
+import { DatabaseServicio } from '../servicios/database.servicio';
+import { addIcons } from 'ionicons';
+import { add, trashOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-gestion-citas',
-  standalone: true,
-  imports: [
-    IonicModule,
-    FormsModule,
-    CommonModule,
-    CitaItemComponent
-  ],
   templateUrl: './gestion-citas.page.html',
-  styleUrls: ['./gestion-citas.page.scss']
+  styleUrls: ['./gestion-citas.page.scss'],
+  standalone: true,
+  imports: [IonicModule, FormsModule, CommonModule]
 })
 export class GestionCitasPage implements OnInit {
 
   nuevaFrase: string = '';
   nuevoAutor: string = '';
-  citas: Cita[] = [];
+  citas: any[] = []; 
+  permitirBorrar: boolean = true;
 
-  constructor(private citaServicio: CitaServicio) {}
-
-  ngOnInit(): void {
-    this.citas = this.citaServicio.obtenerCitas();
+  constructor(private databaseServicio: DatabaseServicio) {
+    addIcons({ 'add': add, 'trash-outline': trashOutline });
   }
 
-  agregarCita(): void {
-    if (
-      this.nuevaFrase.trim().length >= 5 &&
-      this.nuevoAutor.trim().length >= 2
-    ) {
-      this.citaServicio.agregarCita({
-        frase: this.nuevaFrase,
-        autor: this.nuevoAutor
-      });
+  async ngOnInit() {
+    await this.cargarCitas();
+  }
 
+  async ionViewWillEnter() {
+    await this.cargarCitas();
+  }
+
+  async cargarCitas() {
+    // 1. Obtenemos las citas de la DB (o el respaldo web)
+    this.citas = await this.databaseServicio.obtenerCitas();
+    
+    // 2. ACTIVADO: Leemos la preferencia real desde el Storage
+    this.permitirBorrar = await this.databaseServicio.getPermitirBorrar();
+  }
+
+  async agregarCita() {
+    if (this.nuevaFrase.trim().length >= 5 && this.nuevoAutor.trim().length >= 2) {
+      await this.databaseServicio.agregarCita(this.nuevaFrase, this.nuevoAutor);
       this.nuevaFrase = '';
       this.nuevoAutor = '';
+      await this.cargarCitas();
     }
   }
 
-  eliminarCita(index: number): void {
-    this.citaServicio.eliminarCita(index);
+  async eliminarCita(id: any) {
+    
+    if (this.permitirBorrar) {
+      await this.databaseServicio.eliminarCita(id);
+      await this.cargarCitas();
+    }
   }
 }

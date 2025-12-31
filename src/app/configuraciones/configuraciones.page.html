@@ -1,21 +1,26 @@
 <ion-header>
-  <ion-toolbar>
-
+  <ion-toolbar color="white">
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/home"></ion-back-button>
     </ion-buttons>
-
     <ion-title>Configuraciones</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
-
-  <ion-item>
-    <ion-label>
-      Permite eliminar citas en el inicio
-    </ion-label>
-    <ion-toggle [(ngModel)]="config.permitirEliminarInicio"></ion-toggle>
-  </ion-item>
-
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Configuraciones</ion-card-title>
+    </ion-card-header>
+    
+    <ion-card-content>
+      <ion-item lines="none">
+        <ion-label>Permitir eliminación de citas</ion-label>
+        <ion-toggle [(ngModel)]="permitirBorrar" (ionChange)="guardarConfiguracion()"></ion-toggle>
+      </ion-item>
+      <p style="font-size: 0.85em; color: #666; margin-top: 10px; padding: 0 16px;">
+        
+      </p>
+    </ion-card-content>
+  </ion-card>
 </ion-content>

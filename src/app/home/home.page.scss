@@ -1,24 +1,40 @@
-.contenedor-centro {
-  min-height: 100%;
+.contenedor-principal {
   display: flex;
-  justify-content: center;   /* vertical */
-  align-items: center;       /* horizontal */
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center;     
+  min-height: 80vh;        
 }
 
-.cita-card {
+
+.cita-del-dia {
   width: 90%;
   max-width: 400px;
-  background-color: #f2f2f2; /* gris claro */
-}
+  background-color: #f2f2f2; 
+  border-radius: 12px; 
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin: 0;
 
-.frase {
-  text-align: left;
-  color: #3f51b5;
-  font-size: 18px;
-}
+  ion-card-content {
+    padding: 20px;
+  }
 
-.autor {
-  text-align: right;
-  font-size: 14px;
-  color: black;
+
+  .frase {
+    text-align: left;
+    color: #3f51b5;
+    font-size: 18px;
+    font-style: italic;
+    margin-bottom: 15px;
+    line-height: 1.4;
+  }
+
+
+  .autor {
+    text-align: right;
+    font-size: 14px;
+    color: black;
+    font-weight: bold;
+    display: block;
+  }
 }

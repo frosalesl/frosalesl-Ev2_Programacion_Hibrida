@@ -1,44 +1,32 @@
 <ion-header>
   <ion-toolbar>
-
     <ion-title>Citas</ion-title>
-
-    <!-- Ícono de configuración a la derecha -->
     <ion-buttons slot="end">
-      <ion-button routerLink="/config">
-        <ion-icon name="settings-outline"></ion-icon>
+      <ion-button routerLink="/configuraciones">
+        <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
-
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
-
-  <!-- Contenedor centrado -->
-  <div class="contenedor-centro">
-
-    <ion-card class="cita-card">
+  <div class="contenedor-principal">
+    
+    <ion-card *ngIf="cita" class="cita-del-dia">
       <ion-card-content>
-
-        <p class="frase">
-          "{{ cita.frase }}"
-        </p>
-
-        <p class="autor">
-          {{ cita.autor }}
-        </p>
-
+        <p class="frase">"{{ cita.frase }}"</p>
+        <p class="autor"> {{ cita.autor }}</p>
       </ion-card-content>
     </ion-card>
 
+    <div *ngIf="!cita" class="mensaje-vacio">
+      <p>No hay citas disponibles.</p>
+    </div>
   </div>
 
-  <!-- Botón + -->
   <ion-fab vertical="bottom" horizontal="end" slot="fixed">
-    <ion-fab-button routerLink="/citas">
+    <ion-fab-button routerLink="/gestion-citas">
       <ion-icon name="add"></ion-icon>
     </ion-fab-button>
   </ion-fab>
-
 </ion-content>

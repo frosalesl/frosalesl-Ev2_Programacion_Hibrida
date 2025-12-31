@@ -1,11 +1,18 @@
-import { Component } from '@angular/core';
-import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
+import { Component, OnInit } from '@angular/core';
+import { IonicModule } from '@ionic/angular';
+import { ConfigServicio } from './servicios/config.servicio';
 
 @Component({
   selector: 'app-root',
-  templateUrl: 'app.component.html',
-  imports: [IonApp, IonRouterOutlet],
+  standalone: true,
+  imports: [IonicModule],
+  templateUrl: 'app.component.html'
 })
-export class AppComponent {
-  constructor() {}
+export class AppComponent implements OnInit {
+
+  constructor(private config: ConfigServicio) {}
+
+  async ngOnInit() {
+    await this.config.cargar();
+  }
 }
